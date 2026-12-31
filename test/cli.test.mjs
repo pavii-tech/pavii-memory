@@ -90,7 +90,7 @@ describe("cli: server down", () => {
 });
 
 describe("cli: status", () => {
-  test("prints server, bank, stats, tokens today, paused", async () => {
+  test("prints server, bank, stats, tokens today, paused, unsaved closed sessions", async () => {
     mkdirSync(join(tmp.home, "logs"), { recursive: true });
     writeFileSync(join(tmp.home, "logs", `spend-${utcDay()}.json`), JSON.stringify({ input: 100, output: 23, saves: 2 }));
     const r = await cli(["status"], { env: { PAVII_MEMORY_DAILY_TOKENS: "5000" } });
@@ -101,6 +101,7 @@ describe("cli: status", () => {
       "stats: total_nodes=7 total_documents=3",
       "tokens today: 123 / 5000",
       "paused: no",
+      "unsaved closed sessions: 0",
     ]);
     assert.ok(srv.requests.some((q) => q.url === `/v1/default/banks/${enc(CWD_BANK)}/stats`));
   });

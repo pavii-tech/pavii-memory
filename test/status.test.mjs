@@ -225,16 +225,17 @@ describe("serverState and a server.pid owned by another program", () => {
   });
 });
 
-describe("text status is unchanged", () => {
-  test("server down: four lines, no JSON", async () => {
+describe("text status", () => {
+  test("server down: five lines, no JSON", async () => {
     const r = await cli(["status"]);
     assert.equal(r.code, 0);
     const lines = r.stdout.trim().split(/\r?\n/);
-    assert.equal(lines.length, 4, "server down: no stats line");
+    assert.equal(lines.length, 5, "server down: no stats line");
     assert.match(lines[0], /^server: down \(http:\/\/127\.0\.0\.1:\d+\)$/);
     assert.match(lines[1], /^bank: pavii-memory::/);
     assert.equal(lines[2], "tokens today: 0 / 150000");
     assert.equal(lines[3], "paused: no");
+    assert.equal(lines[4], "unsaved closed sessions: 0");
     assert.ok(!r.stdout.includes("{"));
   });
 

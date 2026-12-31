@@ -20,7 +20,7 @@ const is = (name) => path.basename(script || "") === name;
 const note = (f) => fs.appendFileSync(path.join(FAKE_DIR, f), id + "\n");
 if (is("hook.mjs")) {
   const spawn = cp.spawn;
-  cp.spawn = (cmd, args, opts) => { if (args[1] === "flush") note("savers-spawned"); return spawn(cmd, args, opts); };
+  cp.spawn = (cmd, args, opts) => { if (args[1] === "flush" || args[1] === "recover") note("savers-spawned"); return spawn(cmd, args, opts); };
 }
 if (is("saver.mjs") && !FAKE_STEPS) process.on("exit", () => note("savers-ended"));
 if (FAKE_STEPS && (is("saver.mjs") || is("hook.mjs"))) {

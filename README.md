@@ -9,7 +9,7 @@ It runs on your own computer, and masks secrets before anything is saved.
 
 [How it works](#how-it-works) · [Quick start](#quick-start) · [Commands](docs/reference.md) · [Privacy](docs/privacy.md) · [Results](docs/results.md)
 
-![Version 0.1.1](https://img.shields.io/badge/version-0.1.1-2f6feb) ![Licence Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-2f6feb) ![Node.js 20+](https://img.shields.io/badge/node-20%2B-2f6feb)
+![Version 0.1.2](https://img.shields.io/badge/version-0.1.2-2f6feb) ![Licence Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-2f6feb) ![Node.js 20+](https://img.shields.io/badge/node-20%2B-2f6feb)
 
 </div>
 
@@ -24,7 +24,7 @@ It runs on your own computer, and masks secrets before anything is saved.
 | **A spending limit** | Saving stops at a daily token limit that you set |
 | **You stay in control** | Pause it, or forget a session or a whole project, with one command |
 
-> **Version 0.1.1 is an early release.** It works with Claude Code's hooks. Its tests pass on Windows and macOS; Linux should work but is untested.
+> **Version 0.1.2 is an early release.** It works with Claude Code's hooks. Its tests pass on Windows and macOS; Linux should work but is untested.
 
 ## How it works
 

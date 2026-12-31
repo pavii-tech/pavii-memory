@@ -3,7 +3,7 @@
 ## Commands
 
 ```
-node ~/pavii-memory/src/cli.mjs status                 server, bank, memory count, tokens used today
+node ~/pavii-memory/src/cli.mjs status                 server, bank, memory count, tokens used today, unsaved closed sessions
 node ~/pavii-memory/src/cli.mjs status --json          one JSON line: name, version, server, api, bank, memories, stats, tokensToday, dailyTokens, paused
 node ~/pavii-memory/src/cli.mjs pause | resume         stop or restart saving and recall (see below)
 node ~/pavii-memory/src/cli.mjs projects --json        every project's bank, note count and last write
@@ -11,6 +11,8 @@ node ~/pavii-memory/src/cli.mjs forget session <id>    delete one session's memo
 node ~/pavii-memory/src/cli.mjs forget project --yes   delete this project's memory bank
 node ~/pavii-memory/src/cli.mjs start | stop           start or stop the engine by hand
 ```
+
+In `status`, unsaved closed sessions are those with no transcript change for 15 minutes whose transcript has lines not read yet.
 
 Nothing said while memory is paused is ever saved. To ensure that, `resume` also drops the turns from before the pause that were not saved yet, and each running session is saved from where it is when its next hook runs.
 
